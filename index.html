@@ -1,87 +1,532 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Can LLMs Correct Themselves? - Paper Introduction</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
-            line-height: 1.6;
-        }
+  <meta charset="utf-8">
+  <!-- Meta tags for social media banners, these should be filled in appropriatly as they are your "business card" -->
+  <!-- Replace the content tag with appropriate information -->
+  <meta name="description" content="DESCRIPTION META TAG">
+  <meta property="og:title" content="SOCIAL MEDIA TITLE TAG"/>
+  <meta property="og:description" content="SOCIAL MEDIA DESCRIPTION TAG TAG"/>
+  <meta property="og:url" content="URL OF THE WEBSITE"/>
+  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X630-->
+  <meta property="og:image" content="static/image/your_banner_image.png" />
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
 
-        h1,
-        h2 {
-            color: #333;
-        }
 
-        img {
-            width: 80%;
-            margin: 20px 0;
-        }
+  <meta name="twitter:title" content="TWITTER BANNER TITLE META TAG">
+  <meta name="twitter:description" content="TWITTER BANNER DESCRIPTION META TAG">
+  <!-- Path to banner image, should be in the path listed below. Optimal dimenssions are 1200X600-->
+  <meta name="twitter:image" content="static/images/your_twitter_banner_image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Keywords for your paper to be indexed by-->
+  <meta name="keywords" content="KEYWORDS SHOULD BE PLACED HERE">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-        .container {
-            max-width: 800px;
-            margin: auto;
-        }
 
-        .section {
-            margin-bottom: 40px;
-        }
-    </style>
+  <title>Causal-CoT: Causal Chain-of-Thought for Validated Reasoning</title>
+  <link rel="icon" type="image/x-icon" href="static/images/MMMR_logo.ico">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+  rel="stylesheet">
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script src="static/js/bulma-carousel.min.js"></script>
+  <script src="static/js/bulma-slider.min.js"></script>
+  <script src="static/js/index.js"></script>
 </head>
-
 <body>
-    <div class="container">
-        <h1>Can LLMs Correct Themselves? A Benchmark of Self-Correction in LLMs</h1>
-        <p><strong>Abstract:</strong> This paper introduces CorrectBench, a systematic benchmark to evaluate
-            self-correction capabilities in large language models (LLMs), covering commonsense reasoning, mathematical
-            reasoning, and code generation. The study reveals self-correction strategies can improve reasoning accuracy
-            but may impact efficiency.</p>
 
-        <div class="section">
-            <h2>Introduction to Self-Correction</h2>
-            <p>Large Language Models (LLMs) have greatly advanced, but ensuring their reliability and accuracy remains
-                challenging. Self-correction methods help refine LLM responses through iterative feedback, enhancing
-                performance particularly in complex reasoning tasks.</p>
-<!--             <img src="static/images/poster.png" alt="MY ALT TEXT"/> -->
-            <img src="fig/Mixture.png"
-                alt="Self-Correction Concept Illustration">
-        </div>
 
-        <div class="section">
-            <h2>What is CorrectBench?</h2>
-            <p>CorrectBench is a detailed benchmark developed to measure the effectiveness of self-correction methods in
-                LLMs across various reasoning tasks. It evaluates intrinsic, external, and fine-tuned correction methods
-                systematically.</p>
-            <img src="fig/overview.png" alt="CorrectBench Framework">
-        </div>
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title"><img src="./fig/Stitch_20250523_190405.png" alt="MMMR Logo" style="width: 300px; height: auto; vertical-align: middle; margin-right: 15px;"></h1>
+            <h2 class="title is-3 is-normal publication-title" style="font-weight: normal;font-size: 85%;">CAUSAL-COT: CAUSAL CHAIN-OF-THOUGHT FOR VALIDATED REASONING</h2>
+            <div class="is-size-5 publication-authors">
+              <!-- Paper authors -->
+              <span class="author-block">
+                Guiyao Tie<sup style="color:#00c9a7">1</sup>,</span>
+                <span class="author-block">
+                  Shaohui Zhang<sup style="color:#00c9a7">2</sup>,</span>
+                  <span class="author-block">
+                    Chenxi Wu<sup style="color:#00c9a7">1</sup>,</span>
+                    <span class="author-block">
+                      XueyangZhou<sup style="color:#00c9a7">1</sup>,
+                      </span>
+                  <span class="author-block">
+                    Daizong Liu<sup style="color:#00c9a7">1</sup>,
+                  </span>
+                  <span class="author-block">
+                    <a href="https://scholar.google.com/citations?user=cTpFPJgAAAAJ&hl=en" target="_blank">Pan Zhou<sup style="color:#00c9a7">1</sup></a>,
+                  </span>
+                  <span class="author-block">
+                    <a href="https://lichao-sun.github.io/" target="_blank">Lichao Sun<sup style="color: #845ec2;">3</sup></a>,
+                  </span>
+                  
+                  </div>
 
-        <div class="section">
-            <h2>Self-Correction Types</h2>
-            <ul>
-                <li><strong>Intrinsic Correction:</strong> Internal error correction without external aids.</li>
-                <li><strong>External Correction:</strong> Uses external tools and resources to correct errors.</li>
-                <li><strong>Fine-tuned Correction:</strong> Model adjustments through targeted fine-tuning.</li>
-            </ul>
-        </div>
+                  <div class="is-size-5 publication-authors">
+                    <span class="author-block"><sup style="color:#00c9a7">1</sup>Huazhong University of Science and Technology, <sup style="color: #FF9F40;">2</sup>University of Pennsylvania, <sup style="color: #845ec2;">3</sup>Lehigh University<br>
+                      <!-- <br><span style="color: red">NeurIPS 2025 Datasets and Benchmarks Track Submission</span></span> -->
+                    <!-- <span class="eql-cntrb"><small><br><sup>*</sup>Indicates Equal Contribution</small></span> -->
+                  </div>
 
-        <div class="section">
-            <h2>Evaluation and Results</h2>
-            <p>Findings indicate substantial accuracy improvements with self-correction, especially in mathematical and
-                complex reasoning tasks. However, mixing methods may increase computational overhead significantly.</p>
-            <img src="fig/increase_intrinsic.png" alt="Evaluation Results">
-        </div>
+                  <div class="column has-text-centered">
+                    <div class="publication-links">
+                         <!-- Arxiv PDF link -->
+                      <!-- <span class="link-block">
+                        <a href="https://arxiv.org/pdf/<ARXIV PAPER ID>.pdf" target="_blank"
+                        class="external-link button is-normal is-rounded is-dark">
+                        <span class="icon">
+                          <i class="fas fa-file-pdf"></i>
+                        </span>
+                        <span>Paper</span>
+                      </a>
+                    </span> -->
 
-        <div class="section">
-            <h2>Conclusion and Implications</h2>
-            <p>The benchmark emphasizes self-correction as a valuable tool for enhancing LLM performance, with a clear
-                need to balance reasoning capabilities and efficiency. Future research should optimize this trade-off
-                for practical applications.</p>
+                  <!-- Github link -->
+                  <span class="link-block">
+                    <a href="https://github.com/AuroraHashcat/Causal-CoT" target="_blank"
+                    class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fab fa-github"></i>
+                    </span>
+                    <span>Code</span>
+                  </a>
+                </span>
+
+                <!-- ArXiv abstract Link -->
+                <!-- <span class="link-block">
+                  <a href="https://arxiv.org/abs/<ARXIV PAPER ID>" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                  </a>
+                </span> -->
+              <!-- Leaderboard link -->
+              <span class="link-block">
+                <a href="#Leaderboard"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="fas fa-trophy"></i>
+                  </span>
+                  <span>Leaderboard</span>
+                </a>
+              </span>
+              <!-- Examples link -->
+            </div>
+          </div>
         </div>
+      </div>
     </div>
-</body>
+  </div>
+</section>
 
+<!-- Comparison Figure -->
+<section class="section">
+  <div class="container has-text-centered" style="margin-top:2em;">
+    <img src="./fig/comparison.png" alt="Comparison of Accuracy Across Different Models and Methods on the MMMR Dataset" style="max-width:80%;margin:auto;"/>
+    <p class="is-size-6" style="margin-top:0.5em;">
+      Figure 1: Comparison of Standard CoT and Causal-CoT Reasoning Methods. The diagram illustrates the fundamental differences in reasoning approaches between Standard Chain-of-Thought (CoT) and Causal Chain-of-Thought (Causal-CoT) through a toast burning scenario. While both methods ultimately reach the correct conclusion that "the alarm sounds," Standard CoT incorporates flawed reasoning by affirming the consequent (incorrectly inferring a house fire from smoke), whereas Causal-CoT correctly identifies the causal mechanism (smoke directly activates the detector). The performance comparison across multiple LLMs reveals that Causal-CoT generally enhances performance on causal reasoning tasks, with models like LLAMA-3.1-72B showing significant improvements (+20.01 points), while some smaller models struggle with causal reasoning despite gains in mathematical and commonsense tasks.
+    </p>
+  </div>
+</section>
+
+<!-- Paper Introduction -->
+<section class="section ">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-10">
+        <h2 class="title is-3">
+          <img src="./static/images/intro.png" alt="" style="width: 60px; height: auto; vertical-align: middle; margin-right: 10px; display: inline-block;">
+          <span style="vertical-align: middle;">Introduction</span>
+        </h2>
+        <div class="content has-text-justified">
+          <p>
+          Chain-of-Thought (CoT) prompting enables large language models (LLMs) to expose intermediate reasoning, but the resulting rationales are often unfaithful—skipping premises, confusing relations, or relying on unsupported leaps. We propose Causal-CoT, a framework that integrates causal graph construction, augmentation, and verification into the CoT paradigm. Causal-CoT operates through a three-stage pipeline: (1) DAG-guided CoT constructs an initial causal graph from the problem context; (2) Reflection and Augmentation enriches the graph by adding plausible mediators and contextual variables; and (3) Causal Verification estimates conditional probabilities via prompting and applies do-calculus to compute causal effects. This structured approach transforms linear reasoning into graph-based inference, enabling more faithful and interpretable reasoning. Experiments across seven benchmarks in mathematics, commonsense, and causal reasoning show that Causal-CoT improves reasoning fidelity, mitigates shortcut behaviors, and achieves more stable performance compared to standard CoT. Moreover, Causal-CoT significantly enhances both reasoning fidelity and answer accuracy, effectively suppresses “jump-to-answer” shortcuts, and strikes a favorable balance between accuracy and computational cost.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End paper abstract -->
+
+
+<!-- dataset -->
+<section class="hero is-light">
+  <div class="container">
+    <div class="has-text-centered" style="padding: 20px 0;">
+      <h2 class="title is-1">
+        <img src="./static/images/dataset.png" alt="" style="width: 70px; height: auto; vertical-align: middle; margin-right: 10px; display: inline-block;">
+        <span style="vertical-align: middle;">Pipeline</span>
+        </h2>
+    </div>
+  </div>
+</section>
+<style>
+  /* 自定义标签尺寸 */
+  .tag.custom-tag {
+    font-size: 1.25rem;
+    padding: 0.75rem 1.25rem;
+    min-width: 3.5rem;
+    transform: scale(1.2);
+    margin-right: 1.2rem;
+  }
+
+  /* 恢复方法链接图标原始尺寸 */
+  .tags .fa-external-link-alt {
+    font-size: 0.8em !important;
+  }
+
+  /* 微调媒体对象对齐 */
+  .media {
+    align-items: center;
+  }
+
+  </style>
+<section class="hero is-light">
+  <div class="hero-body">
+    <div class="container">
+      <!-- dataset overview -->
+      <div class="columns is-centered">
+        <div class="column is-10">
+          <div class="content">
+            <p class="has-text-justified">
+              Causal-CoT establishes a structured reasoning pipeline that transforms initial DAG-guided reasoning into causally verified conclusions through iterative enrichment and validation. The pipeline begins with Stage I: constructing an initial Directed Acyclic Graph (DAG) from problem premises, identifying certain, uncertain, missing, and isolated nodes. In Stage II, the DAG is enriched via internal prompting (e.g., entity normalization, mediator insertion, and causal rule refinement) and external knowledge retrieval (using Web Search, Knowledge Graphs, or Retrieval-Augmented Generation). Finally, Stage III applies causal estimation techniques—such as backdoor adjustment, mediation analysis, and do-calculus—to verify reasoning paths and generate validated responses, ensuring robust and interpretable causal conclusions.
+            </p>
+          </div>
+          <div class="has-text-centered" style="margin: 30px 0;">
+            <img src="./fig/pipeline.png" alt="Data Overview" style="max-width: 80%; height: auto;">
+            <p class="is-size-6" style="margin-top:0.5em;">
+              Figure 2: Unified pipeline of Causal-CoT. Stage I constructs an initial DAG. Stage II enriches the DAG through prompt-based augmentation or information retrieval (IR) from web, KG, or RAG. Stage III performs causal verification via causal do-calculus.
+            </p>
+             <div class="section px-5">
+              <div class="container">
+            
+                <div class="columns is-multiline is-centered">
+              </div>      </div>
+          </div>
+        </div>
+      </div>
+     
+</div>
+</div>
+</section>
+<!-- End image carousel -->
+<!-- End dataset -->
+<section class="hero is-small">
+  <div class="container">
+    <div class="has-text-centered" style="padding: 20px 0;">
+      <h2 class="title is-1">
+        <img src="./static/images/leaderboard.png" alt=""
+          style="width: 70px; height: auto; vertical-align: middle; margin-right: 10px; display: inline-block;">
+        <span style="vertical-align: middle;" id="Leaderboard">Leaderboard</span>
+      </h2>
+    </div>
+  </div>
+</section>
+<style>
+.positive { color: #16a34a; font-weight: 600; }
+.negative { color: #dc2626; font-weight: 600; }
+</style>
+<section class="section">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-12">
+        <div class="content has-text-centered" style="margin-bottom:1em;">
+          <span class="is-size-6" style="color:#64748b;font-weight:500;">Table 1: Main results for Causal-CoT (Accuracy %)</span>
+        </div>
+         <div class="table-container">
+          <table class="table is-bordered is-fullwidth" style="table-layout:fixed;">
+            <colgroup>
+              <col style="width:16%" />
+              <col style="width:10%" />
+              <col style="width:10%" />
+              <col style="width:10%" />
+              <col style="width:10%" />
+              <col style="width:10%" />
+              <col style="width:10%" />
+              <col style="width:10%" />
+              <col style="width:14%" />
+            </colgroup>
+            <thead>
+              <tr style="background:#B7CDDC;text-align:center;">
+                <th rowspan="2">Method</th>
+                <th colspan="1">Math</th>
+                <th colspan="2">Causal</th>
+                <th colspan="4">Commonsense</th>
+                <th rowspan="2">Avg</th>
+              </tr>
+              <tr style="background:#B7CDDC;text-align:center;">
+                <th>MATH</th>
+                <th>CNET</th>
+                <th>COPA</th>
+                <th>CSQA</th>
+                <th>GPQA</th>
+                <th>STRQA</th>
+                <th>HELLA</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Baselines -->
+              <tr><td colspan="9" style="background:#E9FDFF;font-weight:bold;text-align:center;">Baselines</td></tr>
+
+              <tr>
+                <td style="background:#E9FDFF;">Zero-shot</td>
+                <td class="data-cell"><div class="progress-bar-1" style="width:34.12%;"></div><span class="cell-value">34.12</span></td>
+                <td class="data-cell"><div class="progress-bar-1" style="width:48.30%;"></div><span class="cell-value">48.30</span></td>
+                <td class="data-cell"><div class="progress-bar-1" style="width:75.21%;"></div><span class="cell-value">75.21</span></td>
+                <td class="data-cell"><div class="progress-bar-1" style="width:47.90%;"></div><span class="cell-value">47.90</span></td>
+                <td class="data-cell"><div class="progress-bar-1" style="width:27.65%;"></div><span class="cell-value">27.65</span></td>
+                <td class="data-cell"><div class="progress-bar-1" style="width:41.42%;"></div><span class="cell-value">41.42</span></td>
+                <td class="data-cell"><div class="progress-bar-1" style="width:52.36%;"></div><span class="cell-value">52.36</span></td>
+                <td class="data-cell"><div class="progress-bar-1" style="width:46.71%;"></div><span class="cell-value">46.71</span></td>
+              </tr>
+
+              <tr>
+                <td style="background:#E9FDFF;">Few-shot</td>
+                <td class="data-cell"><div class="progress-bar-1" style="width:41.26%;"></div><span class="cell-value">41.26</span></td>
+                <td class="data-cell"><div class="progress-bar-1" style="width:52.48%;"></div><span class="cell-value">52.48</span></td>
+                <td class="data-cell"><div class="progress-bar-1" style="width:78.02%;"></div><span class="cell-value">78.02</span></td>
+                <td class="data-cell"><div class="progress-bar-1" style="width:53.17%;"></div><span class="cell-value">53.17</span></td>
+                <td class="data-cell"><div class="progress-bar-1" style="width:26.93%;"></div><span class="cell-value">26.93</span></td>
+                <td class="data-cell"><div class="progress-bar-1" style="width:44.15%;"></div><span class="cell-value">44.15</span></td>
+                <td class="data-cell"><div class="progress-bar-1" style="width:61.89%;"></div><span class="cell-value">61.89</span></td>
+                <td class="data-cell"><div class="progress-bar-1" style="width:51.13%;"></div><span class="cell-value">51.13</span></td>
+              </tr>
+
+              <tr>
+                <td style="background:#E9FDFF;">CoT (∆†)</td>
+                <td class="data-cell"><div class="progress-bar-1" style="width:49.33%;"></div><span class="cell-value">49.33</span></td>
+                <td class="data-cell"><div class="progress-bar-1" style="width:61.20%;"></div><span class="cell-value">61.20</span></td>
+                <td class="data-cell"><div class="progress-bar-1" style="width:94.89%;"></div><span class="cell-value">94.89</span></td>
+                <td class="data-cell"><div class="progress-bar-1" style="width:69.89%;"></div><span class="cell-value">69.89</span></td>
+                <td class="data-cell"><div class="progress-bar-1" style="width:38.02%;"></div><span class="cell-value">38.02</span></td>
+                <td class="data-cell"><div class="progress-bar-1" style="width:55.67%;"></div><span class="cell-value">55.67</span></td>
+                <td class="data-cell"><div class="progress-bar-1" style="width:71.44%;"></div><span class="cell-value">71.44</span></td>
+                <td class="data-cell"><div class="progress-bar-1" style="width:62.92%;"></div><span class="cell-value">62.92</span></td>
+              </tr>
+
+              <tr>
+                <td style="background:#E9FDFF;">CoT-WS†</td>
+                <td class="data-cell"><div class="progress-bar-1" style="width:32.82%;"></div><span class="cell-value">32.82<span class="negative">(-16.5)</span></span></td>
+                <td class="data-cell"><div class="progress-bar-1" style="width:75.34%;"></div><span class="cell-value">75.34<span class="positive">(+14.2)</span></span></td>
+                <td class="data-cell"><div class="progress-bar-1" style="width:85.32%;"></div><span class="cell-value">85.32<span class="negative">(-9.6)</span></span></td>
+                <td class="data-cell"><div class="progress-bar-1" style="width:76.35%;"></div><span class="cell-value">76.35<span class="positive">(+6.5)</span></span></td>
+                <td class="data-cell"><div class="progress-bar-1" style="width:26.36%;"></div><span class="cell-value">26.36<span class="negative">(-11.7)</span></span></td>
+                <td class="data-cell"><div class="progress-bar-1" style="width:72.12%;"></div><span class="cell-value">72.12<span class="positive">(+16.5)</span></span></td>
+                <td class="data-cell"><div class="progress-bar-1" style="width:75.05%;"></div><span class="cell-value">75.05<span class="positive">(+3.6)</span></span></td>
+                <td class="data-cell"><div class="progress-bar-1" style="width:63.34%;"></div><span class="cell-value">63.34<span class="positive">(+0.4)</span></span></td>
+              </tr>
+
+              <!-- Causal-CoT Variants -->
+              <tr><td colspan="9" style="background:#E8F4EB;font-weight:bold;text-align:center;">Causal-CoT Variants</td></tr>
+              <tr>
+                <td style="background:#E8F4EB;">Causal-CoT†</td>
+                <td class="data-cell"><div class="progress-bar-2" style="width:52.01%;"></div><span class="cell-value">52.01<span class="positive">(+2.7)</span></span></td>
+                <td class="data-cell"><div class="progress-bar-2" style="width:66.03%;"></div><span class="cell-value">66.03<span class="positive">(+4.8)</span></span></td>
+                <td class="data-cell"><div class="progress-bar-2" style="width:85.48%;"></div><span class="cell-value">85.48<span class="negative">(-9.4)</span></span></td>
+                <td class="data-cell"><div class="progress-bar-2" style="width:73.86%;"></div><span class="cell-value">73.86<span class="positive">(+3.9)</span></span></td>
+                <td class="data-cell"><div class="progress-bar-2" style="width:58.69%;"></div><span class="cell-value">58.69<span class="positive">(+20.7)</span></span></td>
+                <td class="data-cell"><div class="progress-bar-2" style="width:49.90%;"></div><span class="cell-value">49.90<span class="negative">(-5.77)</span></span></td>
+                <td class="data-cell"><div class="progress-bar-2" style="width:62.49%;"></div><span class="cell-value">62.49<span class="negative">(-8.9)</span></span></td>
+                <td class="data-cell"><div class="progress-bar-2" style="width:64.06%;"></div><span class="cell-value">64.06<span class="positive">(+1.1)</span></span></td>
+              </tr>
+
+              <tr>
+                <td style="background:#E8F4EB;">Causal-CoT-WS†</td>
+                <td class="data-cell"><div class="progress-bar-2" style="width:57.99%;"></div><span class="cell-value">57.99<span class="positive">(+8.6)</span></span></td>
+                <td class="data-cell"><div class="progress-bar-2" style="width:57.49%;"></div><span class="cell-value">57.49<span class="negative">(-3.7)</span></span></td>
+                <td class="data-cell"><div class="progress-bar-2" style="width:80.19%;"></div><span class="cell-value">80.19<span class="negative">(-14.7)</span></span></td>
+                <td class="data-cell"><div class="progress-bar-2" style="width:66.98%;"></div><span class="cell-value">66.98<span class="negative">(-2.9)</span></span></td>
+                <td class="data-cell"><div class="progress-bar-2" style="width:54.34%;"></div><span class="cell-value">54.34<span class="positive">(+16.3)</span></span></td>
+                <td class="data-cell"><div class="progress-bar-2" style="width:45.41%;"></div><span class="cell-value">45.41<span class="negative">(-10.2)</span></span></td>
+                <td class="data-cell"><div class="progress-bar-2" style="width:62.05%;"></div><span class="cell-value">62.05<span class="negative">(-9.4)</span></span></td>
+                <td class="data-cell"><div class="progress-bar-2" style="width:60.64%;"></div><span class="cell-value">60.64<span class="negative">(-2.3)</span></span></td>
+              </tr>
+
+              <!-- Information Retrieval Backends -->
+              <tr><td colspan="9" style="background:#FCFAEE;font-weight:bold;text-align:center;">Information Retrieval Backends</td></tr>
+              <tr>
+                <td style="background:#FCFAEE;">Causal-CoT-KG†</td>
+                <td class="data-cell"><div class="progress-bar-3" style="width:52.87%;"></div><span class="cell-value">52.87<span class="positive">(+3.5)</span></span></td>
+                <td class="data-cell"><div class="progress-bar-3" style="width:69.47%;"></div><span class="cell-value">69.47<span class="positive">(+8.27)</span></span></td>
+                <td class="data-cell"><div class="progress-bar-3" style="width:68.90%;"></div><span class="cell-value">68.90<span class="negative">(-25.9)</span></span></td>
+                <td class="data-cell"><div class="progress-bar-3" style="width:64.04%;"></div><span class="cell-value">64.04<span class="negative">(-5.8)</span></span></td>
+                <td class="data-cell"><div class="progress-bar-3" style="width:49.93%;"></div><span class="cell-value">49.93<span class="positive">(+11.9)</span></span></td>
+                <td class="data-cell"><div class="progress-bar-3" style="width:49.35%;"></div><span class="cell-value">49.35<span class="negative">(-6.3)</span></span></td>
+                <td class="data-cell"><div class="progress-bar-3" style="width:59.09%;"></div><span class="cell-value">59.09<span class="negative">(-12.4)</span></span></td>
+                <td class="data-cell"><div class="progress-bar-3" style="width:59.09%;"></div><span class="cell-value">59.09<span class="negative">(-3.8)</span></span></td>
+              </tr>
+
+              <tr>
+                <td style="background:#FCFAEE;">Causal-CoT-RAG†</td>
+                <td class="data-cell"><div class="progress-bar-3" style="width:53.78%;"></div><span class="cell-value">53.78<span class="positive">(+4.4)</span></span></td>
+                <td class="data-cell"><div class="progress-bar-3" style="width:54.46%;"></div><span class="cell-value">54.46<span class="negative">(-6.7)</span></span></td>
+                <td class="data-cell"><div class="progress-bar-3" style="width:53.67%;"></div><span class="cell-value">53.67<span class="negative">(-41.2)</span></span></td>
+                <td class="data-cell"><div class="progress-bar-3" style="width:51.09%;"></div><span class="cell-value">51.09<span class="negative">(-18.7)</span></span></td>
+                <td class="data-cell"><div class="progress-bar-3" style="width:53.29%;"></div><span class="cell-value">53.29<span class="positive">(+15.2)</span></span></td>
+                <td class="data-cell"><div class="progress-bar-3" style="width:56.07%;"></div><span class="cell-value">56.07<span class="positive">(+0.4)</span></span></td>
+                <td class="data-cell"><div class="progress-bar-3" style="width:58.58%;"></div><span class="cell-value">58.58<span class="negative">(-12.8)</span></span></td>
+                <td class="data-cell"><div class="progress-bar-3" style="width:54.42%;"></div><span class="cell-value">54.42<span class="negative">(-8.5)</span></span></td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Evaluation Title and Intro (preserved as separate section) -->
+<section class="hero is-light">
+  <div class="container">
+    <div class="has-text-centered" style="padding: 20px 0;">
+      <h2 class="title is-1">
+        <img src="./fig/pic3.png" alt="" 
+          style="width: 70px; height: auto; vertical-align: middle; margin-right: 10px; display: inline-block;">
+        <span style="vertical-align: middle;" id="Leaderboard">Evaluation and Results</span>
+      </h2>
+
+      <div class="content" style="margin-top: 1rem; max-width:900px; margin-left:auto; margin-right:auto;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Leaderboard / Evaluation carousel (kept as separate section) -->
+<section class="hero is-small" style="background:#fff;display:flex;align-items:center;min-height:600px;">
+  <div class="hero-body" style="width:100%;display:flex;align-items:center;justify-content:center;">
+    <div class="container" style="display:flex;align-items:center;justify-content:center;">
+      <div id="results-carousel" class="carousel results-carousel" style="width:100%;">
+
+        <div class="item" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:550px;">
+          <img src="./fig/statics3.png" alt="Statics Figure 3" loading="lazy" style="display:block;max-width:50%;height:auto;margin:0 auto;"/>
+          <h2 class="subtitle has-text-centered" style="margin-top:1em;">Figure 3: Relative improvements and cross-dataset reliability</h2>
+        </div>
+
+        <div class="item" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:550px;">
+          <img src="./fig/statics4.png" alt="Statics Figure 4" loading="lazy" style="display:block;max-width:50%;height:auto;margin:0 auto;"/>
+          <h2 class="subtitle has-text-centered" style="margin-top:1em;">Figure 4: Representative cross-model accuracy on three benchmarks.</h2>
+        </div>
+
+        <div class="item" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:550px;">
+          <img src="./fig/statics5.png" alt="Statics Figure 5" loading="lazy" style="display:block;max-width:50%;height:auto;margin:0 auto;"/>
+          <h2 class="subtitle has-text-centered" style="margin-top:1em;">Figure 5: Cross-model gains relative to CoT.</h2>
+        </div>
+
+        <div class="item" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:550px;">
+          <img src="./fig/statics6.png" alt="Statics Figure 6" loading="lazy" style="display:block;max-width:50%;height:auto;margin:0 auto;"/>
+          <h2 class="subtitle has-text-centered" style="margin-top:1em;">Figure 6: Accuracy-Efficiency trade-offs across dataset families.</h2>
+        </div>
+
+        <div class="item" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:550px;">
+          <img src="./fig/statics7.png" alt="Statics Figure 7" loading="lazy" style="display:block;max-width:50%;height:auto;margin:0 auto;"/>
+          <h2 class="subtitle has-text-centered" style="margin-top:1em;">Figure 7: Decomposed Performance Shifts of Causal-CoT Relative to CoT.</h2>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- End image carousel -->
+<!-- End dataset -->
+
+<!--BibTex citation -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <h2 class="title">BibTeX</h2>
+      <pre><code>@inproceedings{tie2025correctbench,
+        title={CorrectBench: A Benchmark of Self-Correction in LLMs},
+        author={Guiyao Tie and Zenghui Yuan and Zeli Zhao and Chaoran Hu and Tianhe Gu and Ruihang Zhang and Sizhe Zhang and Junran Wu and Xiaoyue Tu and Ming Jin and Qingsong Wen and Lixing Chen and Pan Zhou and Lichao Sun},
+        booktitle={Proceedings of the NeurIPS 2025 Datasets and Benchmarks Track},
+        year={2025},
+      }
+      </code></pre>
+    </div>
+</section>
+<!--End BibTex citation -->
+
+
+  <footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+
+          <p>
+            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+            You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Statcounter tracking code -->
+  
+<!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
+
+    <!-- End of Statcounter Code -->
+
+  <!-- Initialize Bulma carousel for results (show one image at a time) -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    function initResultsCarousel() {
+      try {
+        if (typeof bulmaCarousel !== 'undefined') {
+          bulmaCarousel.attach('#results-carousel', {
+            slidesToShow: 1,
+            slidesToScroll: 1,
+            autoplay: true,
+            autoplaySpeed: 4000,
+            loop: true,
+            pauseOnHover: true,
+            navigation: true,
+            pagination: true,
+          });
+        } else if (typeof window.bulmaCarousel !== 'undefined') {
+          window.bulmaCarousel.attach('#results-carousel', {
+            slidesToShow: 1,
+            slidesToScroll: 1,
+            autoplay: true,
+            autoplaySpeed: 4000,
+            loop: true,
+            pauseOnHover: true,
+            navigation: true,
+            pagination: true,
+          });
+        } else {
+          // retry a bit later if the library hasn't loaded yet
+          setTimeout(initResultsCarousel, 300);
+        }
+      } catch (e) {
+        console.warn('Could not initialize results carousel:', e);
+      }
+    }
+    initResultsCarousel();
+  });
+</script>
+
+</body>
 </html>

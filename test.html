@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <!-- Primary Meta Tags -->
+  <!-- TODO: Replace with your paper title and author names -->
+  <meta name="CAUSAL-COT" content="CAUSAL-COT: CAUSAL CHAIN-OF-THOUGHT FOR VALIDATED REASONING">
+  <!-- TODO: Write a compelling 150-160 character description of your research -->
+  <meta name="description" content="BRIEF_DESCRIPTION_OF_YOUR_RESEARCH_CONTRIBUTION_AND_FINDINGS">
+  <!-- TODO: Add 5-10 relevant keywords for your research area -->
+  <meta name="keywords" content="KEYWORD1, KEYWORD2, KEYWORD3, machine learning, computer vision, AI">
+  <!-- TODO: List all authors -->
+  <meta name="author" content="FIRST_AUTHOR_NAME, SECOND_AUTHOR_NAME">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <!-- TODO: Replace with your institution or lab name -->
+  <meta property="og:site_name" content="INSTITUTION_OR_LAB_NAME">
+  <!-- TODO: Same as paper title above -->
+  <meta property="og:title" content="PAPER_TITLE">
+  <!-- TODO: Same as description above -->
+  <meta property="og:description" content="BRIEF_DESCRIPTION_OF_YOUR_RESEARCH_CONTRIBUTION_AND_FINDINGS">
+  <!-- TODO: Replace with your actual website URL -->
+  <meta property="og:url" content="https://YOUR_DOMAIN.com/YOUR_PROJECT_PAGE">
+  <!-- TODO: Create a 1200x630px preview image and update path -->
+  <meta property="og:image" content="https://YOUR_DOMAIN.com/static/images/social_preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PAPER_TITLE - Research Preview">
+  <meta property="article:published_time" content="2024-01-01T00:00:00.000Z">
+  <meta property="article:author" content="FIRST_AUTHOR_NAME">
+  <meta property="article:section" content="Research">
+  <meta property="article:tag" content="KEYWORD1">
+  <meta property="article:tag" content="KEYWORD2">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- TODO: Replace with your lab/institution Twitter handle -->
+  <meta name="twitter:site" content="@YOUR_TWITTER_HANDLE">
+  <!-- TODO: Replace with first author's Twitter handle -->
+  <meta name="twitter:creator" content="@AUTHOR_TWITTER_HANDLE">
+  <!-- TODO: Same as paper title above -->
+  <meta name="twitter:title" content="PAPER_TITLE">
+  <!-- TODO: Same as description above -->
+  <meta name="twitter:description" content="BRIEF_DESCRIPTION_OF_YOUR_RESEARCH_CONTRIBUTION_AND_FINDINGS">
+  <!-- TODO: Same as social preview image above -->
+  <meta name="twitter:image" content="https://YOUR_DOMAIN.com/static/images/social_preview.png">
+  <meta name="twitter:image:alt" content="PAPER_TITLE - Research Preview">
+
+  <!-- Academic/Research Specific -->
+  <meta name="citation_title" content="PAPER_TITLE">
+  <meta name="citation_author" content="FIRST_AUTHOR_LAST, FIRST_AUTHOR_FIRST">
+  <meta name="citation_author" content="SECOND_AUTHOR_LAST, SECOND_AUTHOR_FIRST">
+  <meta name="citation_publication_date" content="2024">
+  <meta name="citation_conference_title" content="CONFERENCE_NAME">
+  <meta name="citation_pdf_url" content="https://YOUR_DOMAIN.com/static/pdfs/paper.pdf">
+  
+  <!-- Additional SEO -->
+  <meta name="theme-color" content="#2563eb">
+  <meta name="msapplication-TileColor" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://ajax.googleapis.com">
+  <link rel="preconnect" href="https://documentcloud.adobe.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+
+  <!-- TODO: Replace with your paper title and authors -->
+  <title>Causal-CoT: Causal Chain-of-Thought for Validated Reasoning</title>
+  
+  <!-- Favicon and App Icons -->
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link rel="apple-touch-icon" href="static/images/favicon.ico">
+  
+  <!-- Critical CSS - Load synchronously -->
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  
+  <!-- Non-critical CSS - Load asynchronously -->
+  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="static/css/fontawesome.all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  
+  <!-- Fallback for browsers that don't support preload -->
+  <noscript>
+    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+    <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+    <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  </noscript>
+  
+  <!-- Fonts - Optimized loading -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Google Fonts: Quicksand, Nunito, Poppins, Rubik -->
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600&family=Nunito:wght@400;600&family=Poppins:wght@400;500;600&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Defer non-critical JavaScript -->
+  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="https://documentcloud.adobe.com/view-sdk/main.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/bulma-carousel.min.js"></script>
+  <script defer src="static/js/bulma-slider.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+  
+  <!-- Structured Data for Academic Papers -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "PAPER_TITLE",
+    "description": "BRIEF_DESCRIPTION_OF_YOUR_RESEARCH_CONTRIBUTION_AND_FINDINGS",
+    "author": [
+      {
+        "@type": "Person",
+        "name": "FIRST_AUTHOR_NAME",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "INSTITUTION_NAME"
+        }
+      },
+      {
+        "@type": "Person",
+        "name": "SECOND_AUTHOR_NAME",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "INSTITUTION_NAME"
+        }
+      }
+    ],
+    "datePublished": "2024-01-01",
+    "publisher": {
+      "@type": "Organization",
+      "name": "CONFERENCE_OR_JOURNAL_NAME"
+    },
+    "url": "https://YOUR_DOMAIN.com/YOUR_PROJECT_PAGE",
+    "image": "https://YOUR_DOMAIN.com/static/images/social_preview.png",
+    "keywords": ["KEYWORD1", "KEYWORD2", "KEYWORD3", "machine learning", "computer vision"],
+    "abstract": "FULL_ABSTRACT_TEXT_HERE",
+    "citation": "BIBTEX_CITATION_HERE",
+    "isAccessibleForFree": true,
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "mainEntity": {
+      "@type": "WebPage",
+      "@id": "https://YOUR_DOMAIN.com/YOUR_PROJECT_PAGE"
+    },
+    "about": [
+      {
+        "@type": "Thing",
+        "name": "RESEARCH_AREA_1"
+      },
+      {
+        "@type": "Thing", 
+        "name": "RESEARCH_AREA_2"
+      }
+    ]
+  }
+  </script>
+  
+  <!-- Website/Organization Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "INSTITUTION_OR_LAB_NAME",
+    "url": "https://YOUR_INSTITUTION_WEBSITE.com",
+    "logo": "https://YOUR_DOMAIN.com/static/images/favicon.ico",
+    "sameAs": [
+      "https://twitter.com/YOUR_TWITTER_HANDLE",
+      "https://github.com/YOUR_GITHUB_USERNAME"
+    ]
+  }
+  </script>
+</head>
+<body>
+
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <main id="main-content">
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <!-- TODO: Replace with your paper title -->
+            <h1 class="title is-1 publication-title" style="font-family:'Quicksand','Nunito','Poppins','Rubik','Inter','Montserrat','Arial',sans-serif;font-weight:500;letter-spacing:1.2px;color:#44475a;text-shadow:0 2px 6px rgba(34,34,59,0.06);font-size:2.5rem;line-height:1.15;border-radius:12px;padding:0.2em 0.5em;">
+              Causal-CoT: Causal Chain-of-Thought for Validated Reasoning
+            </h1>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">Guiyao Tie,</span>
+              <span class="author-block">Shaohui Zhang,</span>
+              <span class="author-block">Chenxi Wu,</span>
+              <span class="author-block">Xueyang Zhou,</span>
+              <span class="author-block">Daizong Liu,</span>
+              <span class="author-block">Pan Zhou,</span>
+              <span class="author-block">Lichao Sun</span>
+            </div>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">Huazhong University of Science and Technology, University of Pennsylvania, Lehigh University</span>
+            </div>
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                   <!-- TODO: Update with your arXiv paper ID -->
+                <span class="link-block">
+                  <a href="https://arxiv.org/pdf/<ARXIV PAPER ID>.pdf" target="_blank"
+                  class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span>
+
+              <!-- TODO: Add your supplementary material PDF or remove this section -->
+              <span class="link-block">
+                <a href="static/pdfs/supplementary_material.pdf" target="_blank"
+                class="external-link button is-normal is-rounded is-dark">
+                <span class="icon">
+                  <i class="fas fa-file-pdf"></i>
+                </span>
+                <span>Supplementary</span>
+              </a>
+            </span>
+
+            <!-- TODO: Replace with your GitHub repository URL -->
+            <span class="link-block">
+              <a href="https://github.com/YOUR REPO HERE" target="_blank"
+              class="external-link button is-normal is-rounded is-dark">
+              <span class="icon">
+                <i class="fab fa-github"></i>
+              </span>
+              <span>Code</span>
+            </a>
+          </span>
+
+          <!-- TODO: Update with your arXiv paper ID -->
+          <span class="link-block">
+            <a href="https://arxiv.org/abs/<ARXIV PAPER ID>" target="_blank"
+            class="external-link button is-normal is-rounded is-dark">
+            <span class="icon">
+              <i class="ai ai-arxiv"></i>
+            </span>
+            <span>arXiv</span>
+          </a>
+        </span>
+        <!-- Comparison Figure -->
+        <div class="content has-text-centered" style="margin-top:2em;">
+          <img src="static/images/comparison.png" alt="Comparison of Accuracy Across Different Models and Methods on the MMMR Dataset" style="max-width:80%;margin:auto;"/>
+          <p class="is-size-6" style="margin-top:0.5em;">
+            Figure 1: Comparison of Standard CoT and Causal-CoT Reasoning Methods. The diagram illustrates the fundamental differences in reasoning approaches between Standard Chain-of-Thought (CoT) and Causal Chain-of-Thought (Causal-CoT) through a toast burning scenario. While both methods ultimately reach the correct conclusion that "the alarm sounds," Standard CoT incorporates flawed reasoning by affirming the consequent (incorrectly inferring a house fire from smoke), whereas Causal-CoT correctly identifies the causal mechanism (smoke directly activates the detector). The performance comparison across multiple LLMs reveals that Causal-CoT generally enhances performance on causal reasoning tasks, with models like LLAMA-3.1-72B showing significant improvements (+20.01 points), while some smaller models struggle with causal reasoning despite gains in mathematical and commonsense tasks.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+
+<!-- Paper abstract -->
+<section class="section hero is-light" style="background:#fff;">
+  <div class="container is-max-desktop" style="background:#fff;">
+    <div class="columns is-centered has-text-centered" style="background:#fff;">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Introduction</h2>
+        <div class="content has-text-justified">
+          <p>
+            Chain-of-Thought (CoT) prompting enables large language models (LLMs) to expose intermediate reasoning, but the resulting rationales are often unfaithful—skipping premises, confusing relations, or relying on unsupported leaps. We propose Causal-CoT, a framework that integrates causal graph construction, augmentation, and verification into the CoT paradigm. Causal-CoT operates through a three-stage pipeline: (1) DAG-guided CoT constructs an initial causal graph from the problem context; (2) Reflection and Augmentation enriches the graph by adding plausible mediators and contextual variables; and (3) Causal Verification estimates conditional probabilities via prompting and applies do-calculus to compute causal effects. This structured approach transforms linear reasoning into graph-based inference, enabling more faithful and interpretable reasoning. Experiments across seven benchmarks in mathematics, commonsense, and causal reasoning show that Causal-CoT improves reasoning fidelity, mitigates shortcut behaviors, and achieves more stable performance compared to standard CoT. Moreover, Causal-CoT significantly enhances both reasoning fidelity and answer accuracy, effectively suppresses “jump-to-answer” shortcuts, and strikes a favorable balance between accuracy and computational cost.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End Introduction -->
+
+<!-- Pipeline Section -->
+<section class="section hero is-light" style="background:#fff;">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered" style="background:#f5f5f5;">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3" style="font-size:2.2rem;white-space:nowrap;">Pipeline</h2>
+      </div>
+    </div>
+    <div class="columns is-centered has-text-centered">
+      <div class="column" style="max-width:1100px;margin:auto;">
+        <div class="content has-text-centered" style="margin-top:2em;">
+          <p style="margin:auto;text-align:center;max-width:1100px;">
+            Causal-CoT establishes a structured reasoning pipeline that transforms initial DAG-guided reasoning into causally verified conclusions through iterative enrichment and validation. The pipeline begins with Stage I: constructing an initial Directed Acyclic Graph (DAG) from problem premises, identifying certain, uncertain, missing, and isolated nodes. In Stage II, the DAG is enriched via internal prompting (e.g., entity normalization, mediator insertion, and causal rule refinement) and external knowledge retrieval (using Web Search, Knowledge Graphs, or Retrieval-Augmented Generation). Finally, Stage III applies causal estimation techniques—such as backdoor adjustment, mediation analysis, and do-calculus—to verify reasoning paths and generate validated responses, ensuring robust and interpretable causal conclusions.
+          </p>
+          <img src="static/images/pipeline.png" alt="Causal-CoT Pipeline" style="max-width:80%;margin:2em auto 0 auto;"/>
+          <p class="is-size-6" style="margin-top:0.5em;">
+            Figure 2: Unified pipeline of Causal-CoT. Stage I constructs an initial DAG. Stage II enriches the DAG through prompt-based augmentation or information retrieval (IR) from web, KG, or RAG. Stage III performs causal verification via causal do-calculus.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End Pipeline Section -->
+
+<!-- LeaderBoard Section -->
+<section class="section hero is-light" style="background:#fff;">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered" style="background:#f5f5f5;">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3" style="font-size:2rem;white-space:nowrap;">LeaderBoard</h2>
+      </div>
+    </div>
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <div class="content has-text-centered" style="margin-bottom:1em;">
+          <span class="is-size-6" style="color:#64748b;font-weight:500;">Table 1: Main results for Causal-CoT (Accuracy %)</span>
+        </div>
+        <div class="table-container" style="margin-top:2em;">
+          <table class="table is-bordered is-striped is-hoverable leaderboard-table" style="font-size:1rem;width:100%;max-width:1200px;margin:auto;table-layout:fixed;">
+            <colgroup>
+              <col style="width:14%" />
+              <col style="width:10%" />
+              <col style="width:10%" />
+              <col style="width:10%" />
+              <col style="width:10%" />
+              <col style="width:10%" />
+              <col style="width:10%" />
+              <col style="width:10%" />
+              <col style="width:16%" />
+            </colgroup>
+            <thead>
+              <tr style="background:#B7CDDC;text-align:center;">
+                <th rowspan="2">Method</th>
+                <th colspan="1">Math</th>
+                <th colspan="2">Causal</th>
+                <th colspan="4">Commonsense</th>
+                <th rowspan="2">Avg</th>
+              </tr>
+              <tr style="background:#B7CDDC;text-align:center;">
+                <th>MATH</th>
+                <th>CNET</th>
+                <th>COPA</th>
+                <th>CSQA</th>
+                <th>GPQA</th>
+                <th>STRQA</th>
+                <th>HELLA</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="9" style="background:#E9FDFF;font-weight:bold;text-align:center;">Baseline</td></tr>
+              <tr>
+                <td style="background:#E9FDFF;text-align:center;">Zero-shot</td>
+                <td style="background:#fff;text-align:center;">34.12</td>
+                <td style="background:#fff;text-align:center;">48.30</td>
+                <td style="background:#fff;text-align:center;">75.21</td>
+                <td style="background:#fff;text-align:center;">47.90</td>
+                <td style="background:#fff;text-align:center;">27.65</td>
+                <td style="background:#fff;text-align:center;">41.42</td>
+                <td style="background:#fff;text-align:center;">52.36</td>
+                <td style="background:#fff;text-align:center;">46.71</td>
+              </tr>
+              <tr>
+                <td style="background:#E9FDFF;text-align:center;">Few-shot</td>
+                <td style="background:#fff;text-align:center;">41.26</td>
+                <td style="background:#fff;text-align:center;">52.48</td>
+                <td style="background:#fff;text-align:center;">78.02</td>
+                <td style="background:#fff;text-align:center;">53.17</td>
+                <td style="background:#fff;text-align:center;">26.93</td>
+                <td style="background:#fff;text-align:center;">44.15</td>
+                <td style="background:#fff;text-align:center;">61.89</td>
+                <td style="background:#fff;text-align:center;">51.13</td>
+              </tr>
+              <tr>
+                <td style="background:#E9FDFF;text-align:center;">CoT (∆†)</td>
+                <td style="background:#fff;text-align:center;">49.33</td>
+                <td style="background:#fff;text-align:center;">61.20</td>
+                <td style="background:#fff;text-align:center;">94.89</td>
+                <td style="background:#fff;text-align:center;">69.89</td>
+                <td style="background:#fff;text-align:center;">38.02</td>
+                <td style="background:#fff;text-align:center;">55.67</td>
+                <td style="background:#fff;text-align:center;">71.44</td>
+                <td style="background:#fff;text-align:center;">62.92</td>
+              </tr>
+              <tr>
+                <td style="background:#E9FDFF;text-align:center;">CoT-WS†</td>
+                <td style="background:#fff;text-align:center;">32.82</td>
+                <td style="background:#fff;text-align:center;">75.34</td>
+                <td style="background:#fff;text-align:center;">85.32</td>
+                <td style="background:#fff;text-align:center;">76.35</td>
+                <td style="background:#fff;text-align:center;">26.36</td>
+                <td style="background:#fff;text-align:center;">72.12</td>
+                <td style="background:#fff;text-align:center;">75.05</td>
+                <td style="background:#fff;text-align:center;">63.34</td>
+              </tr>
+              <tr><td colspan="9" style="background:#E8F4EB;font-weight:bold;text-align:center;">Causal-CoT Variants</td></tr>
+              <tr>
+                <td style="background:#E8F4EB;text-align:center;">Causal-CoT†</td>
+                <td style="background:#fff;text-align:center;">52.01</td>
+                <td style="background:#fff;text-align:center;">66.03</td>
+                <td style="background:#fff;text-align:center;">85.48</td>
+                <td style="background:#fff;text-align:center;">73.86</td>
+                <td style="background:#fff;text-align:center;">58.69</td>
+                <td style="background:#fff;text-align:center;">49.90</td>
+                <td style="background:#fff;text-align:center;">62.49</td>
+                <td style="background:#fff;text-align:center;">64.06</td>
+              </tr>
+              <tr>
+                <td style="background:#E8F4EB;text-align:center;">Causal-CoT-WS†</td>
+                <td style="background:#fff;text-align:center;">57.99</td>
+                <td style="background:#fff;text-align:center;">57.49</td>
+                <td style="background:#fff;text-align:center;">80.19</td>
+                <td style="background:#fff;text-align:center;">66.98</td>
+                <td style="background:#fff;text-align:center;">54.34</td>
+                <td style="background:#fff;text-align:center;">45.41</td>
+                <td style="background:#fff;text-align:center;">62.05</td>
+                <td style="background:#fff;text-align:center;">60.64</td>
+              </tr>
+              <tr><td colspan="9" style="background:#FCFAEE;font-weight:bold;text-align:center;">Information Retrieval Backends</td></tr>
+              <tr>
+                <td style="background:#FCFAEE;text-align:center;">Causal-CoT-KG†</td>
+                <td style="background:#fff;text-align:center;">52.87</td>
+                <td style="background:#fff;text-align:center;">69.47</td>
+                <td style="background:#fff;text-align:center;">68.90</td>
+                <td style="background:#fff;text-align:center;">64.04</td>
+                <td style="background:#fff;text-align:center;">49.93</td>
+                <td style="background:#fff;text-align:center;">49.35</td>
+                <td style="background:#fff;text-align:center;">59.09</td>
+                <td style="background:#fff;text-align:center;">59.09</td>
+              </tr>
+              <tr>
+                <td style="background:#FCFAEE;text-align:center;">Causal-CoT-RAG†</td>
+                <td style="background:#fff;text-align:center;">53.78</td>
+                <td style="background:#fff;text-align:center;">54.46</td>
+                <td style="background:#fff;text-align:center;">53.67</td>
+                <td style="background:#fff;text-align:center;">51.09</td>
+                <td style="background:#fff;text-align:center;">53.29</td>
+                <td style="background:#fff;text-align:center;">56.07</td>
+                <td style="background:#fff;text-align:center;">58.58</td>
+                <td style="background:#fff;text-align:center;">54.42</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End LeaderBoard Section -->
+
+<!-- Statics Section Title（白色背景，无灰色分隔） -->
+<section class="section hero is-light" style="background:#fff;">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-4" style="font-size:2rem;white-space:nowrap;font-family:'Inter','Montserrat','Arial',sans-serif;font-weight:700;letter-spacing:0.5px;color:#22223b;">
+          Statics
+        </h2>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End Statics Section Title -->
+
+<!-- Image carousel 内容区块（白色背景） -->
+<section class="hero is-small" style="background:#fff;display:flex;align-items:center;min-height:600px;">
+  <div class="hero-body" style="width:100%;display:flex;align-items:center;justify-content:center;">
+    <div class="container" style="display:flex;align-items:center;justify-content:center;">
+      <div id="results-carousel" class="carousel results-carousel" style="width:100%;">
+        <div class="item" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:550px;">
+          <img src="static/images/statics3.png" alt="Statics Figure 3" loading="lazy" style="display:block;max-width:50%;height:auto;margin:0 auto;"/>
+          <h2 class="subtitle has-text-centered" style="margin-top:1em;">Figure 3: Relative improvements and cross-dataset reliability</h2>
+        </div>
+        <div class="item" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:550px;">
+          <img src="static/images/statics4.png" alt="Statics Figure 4" loading="lazy" style="display:block;max-width:50%;height:auto;margin:0 auto;"/>
+          <h2 class="subtitle has-text-centered" style="margin-top:1em;">Figure 4: Representative cross-model accuracy on three benchmarks.</h2>
+        </div>
+        <div class="item" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:550px;">
+          <img src="static/images/statics5.png" alt="Statics Figure 5" loading="lazy" style="display:block;max-width:50%;height:auto;margin:0 auto;"/>
+          <h2 class="subtitle has-text-centered" style="margin-top:1em;">Figure 5: Cross-model gains relative to CoT.</h2>
+        </div>
+        <div class="item" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:550px;">
+          <img src="static/images/statics6.png" alt="Statics Figure 6" loading="lazy" style="display:block;max-width:50%;height:auto;margin:0 auto;"/>
+          <h2 class="subtitle has-text-centered" style="margin-top:1em;">Figure 6: Accuracy-Efficiency trade-offs across dataset families.</h2>
+        </div>
+        <div class="item" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:550px;">
+          <img src="static/images/statics7.png" alt="Statics Figure 7" loading="lazy" style="display:block;max-width:50%;height:auto;margin:0 auto;"/>
+          <h2 class="subtitle has-text-centered" style="margin-top:1em;">Figure 7: Decomposed Performance Shifts of Causal-CoT Relative to CoT.</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End Statics Section Carousel -->
+
+<!--BibTex citation -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <div class="bibtex-header">
+        <h2 class="title">BibTeX</h2>
+        <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard"></button>
+          <i class="fas fa-copy"></i>
+          <span class="copy-text">Copy</span>
+        </button>
+      </div>
+      <pre id="bibtex-code"><code>@article{YourPaperKey2024,
+  title={Your Paper Title Here},
+  author={First Author and Second Author and Third Author},
+  journal={Conference/Journal Name},
+  year={2024},
+  url={https://your-domain.com/your-project-page}
+}</code></pre>
+    </div>
+</section>
+<!--End BibTex citation -->
+
+
+  <footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+
+          <p>
+            This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+            You are free to borrow the source code of this website, we just ask that you link back to this page in the footer. <br> This website is licensed under a <a rel="license"  href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Statcounter tracking code -->
+  
+<!-- You can add a tracker to track page visits by creating an account at statcounter.com -->
+
+    <!-- End of Statcounter Code -->
+
+  </body>
+  </html>
